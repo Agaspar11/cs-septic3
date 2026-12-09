@@ -150,88 +150,100 @@ section{padding:112px 0}
 .svc-foot{text-align:center;margin-top:44px;color:var(--muted)}
 .svc-foot a{color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 
-/* job log: straight from the truck (dark) */
-.jl{background:var(--ink);color:#fff;position:relative;overflow:hidden}
-.jl::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 50% 40% at 50% 0,rgba(31,91,196,.25),transparent 70%)}
-.jl .wrap{position:relative}
-.jl h2{color:#fff}
-.jl-eyebrow{display:inline-flex;align-items:center;gap:8px;font:600 26px/1 var(--hand);color:var(--blue-l);margin-bottom:10px;transform:rotate(-2deg)}
-.jl-eyebrow svg{width:24px;height:24px}
-.jl-stats{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 12px;margin-top:18px;color:#b9c0c7;font-size:17px}
-.jl-stats b{font:800 22px/1 var(--cond);font-stretch:80%;color:#fff;margin-right:4px}
-.jl-stats i{width:5px;height:5px;border-radius:50%;background:var(--blue-l)}
-.jl-map{position:relative;height:440px;margin-top:44px;border-radius:10px;overflow:hidden;background:#1a1f25;border:1px solid rgba(255,255,255,.1)}
-.jl-map>svg{position:absolute;left:50%;top:50%;height:92%;width:auto;transform:translate(-50%,-50%);overflow:visible}
-#mapg{transition:transform 1s var(--ease);transform-origin:0 0}
-.pin{cursor:pointer}
-.pin .halo{fill:var(--blue);opacity:0}
-.pin .dot{fill:#d5dbe2;stroke:#fff;stroke-width:2;transition:fill .3s}
-.pin>text{display:none}
-.pin .cl rect{fill:#fff;stroke:rgba(18,21,24,.15);transition:fill .3s}
-.pin .cl text{fill:var(--ink);font:700 14px var(--body)}
-.pin .cl text b,.pin .cl .n{font-weight:800}
-.cli{transition:transform 1s var(--ease);transform-box:fill-box}
-.zoomed .cli{transform:scale(.55)}
-.pin .cl .hs{fill:var(--blue);transition:fill .3s}
-.pin:hover .cl rect{fill:#e8effb}
-.pin.on .dot{fill:var(--blue)}
-.pin.on .cl rect{fill:var(--blue);stroke:var(--blue)}
-.pin.on .cl text,.pin.on .cl .hs{fill:#fff}
-.pin.on .halo{animation:pulse 1.8s ease-out infinite}
-.zoomed .pin:not(.on){opacity:.45}
-@keyframes pulse{0%{opacity:.6;r:8}100%{opacity:0;r:30}}
-.map-hud{position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:10px;background:#fff;color:var(--ink);border-radius:6px;padding:8px 14px 8px 8px;font-size:14px;font-weight:600;opacity:0;transform:translateY(8px);transition:.4s var(--ease)}
-.map-hud.show{opacity:1;transform:none}
-.map-hud i{width:28px;height:28px;border-radius:4px;background:var(--blue);color:#fff;display:grid;place-items:center}
-.map-hud i svg{width:15px;height:15px}
-.map-tip{position:absolute;right:16px;top:16px;font-size:13px;color:#9aa1a8;display:flex;align-items:center;gap:6px}
-.map-tip svg{width:14px;height:14px}
-.towns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:26px 0 30px}
-.town{display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border-radius:var(--r);border:1.5px solid rgba(255,255,255,.2);background:rgba(255,255,255,.04);color:#fff;font-weight:600;font-size:15px;transition:background .2s,border-color .2s}
-.town svg{width:15px;height:15px;color:var(--blue-l)}
-.town small{font:800 13px/1 var(--cond);font-stretch:85%;background:rgba(255,255,255,.12);border-radius:4px;padding:3px 6px}
-.town:hover{border-color:#fff}
-.town[aria-pressed="true"]{background:var(--blue);border-color:var(--blue)}
-.town[aria-pressed="true"] svg{color:#fff}
-.jobs{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-.job{margin:0}
-.job[hidden]{display:none}
-.job-btn{width:100%;height:100%;display:grid;grid-template-columns:200px 1fr;gap:26px;align-items:center;text-align:left;background:var(--paper);border:0;border-radius:8px;padding:16px 26px 16px 16px;color:var(--text);transition:transform .3s var(--ease),box-shadow .3s}
-.job-btn:hover{transform:translateY(-4px);box-shadow:0 26px 40px -24px rgba(0,0,0,.8)}
+/* job log: straight from the truck (light, map + feed) */
+.jl{background:var(--paper)}
+.jl .head{margin-bottom:0}
+.jl-eyebrow{display:inline-flex;align-items:center;gap:7px}
+.jl-eyebrow svg{width:16px;height:16px;margin-top:-2px}
+.jl-fresh{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:4px 10px;margin-top:18px;color:var(--muted);font-size:18px}
+.jl-fresh b{font:800 24px/1 var(--cond);font-stretch:80%;color:var(--ink);margin-right:3px}
+.jl-fresh i{width:5px;height:5px;border-radius:50%;background:var(--blue);align-self:center}
+.jl-map{position:relative;height:440px;margin-top:48px;background:#ebe7e0;border:1px solid #e2ddd4;border-radius:8px;overflow:hidden;box-shadow:0 22px 44px -30px rgba(18,21,24,.45);isolation:isolate}
+.jl-map .leaflet-container{width:100%;height:100%;background:#d6e3ee;font:inherit}
+.st-label{font:800 15px/20px var(--cond);font-stretch:85%;letter-spacing:.3em;text-transform:uppercase;color:#aab0b6;text-align:center;white-space:nowrap}
+.jl-map .leaflet-tooltip.tlabel{background:none;border:0;box-shadow:none;padding:0;font:700 13.5px/1 var(--body);color:var(--ink);text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
+.jl-map .leaflet-tooltip.tlabel::before{display:none}
+.jl-map-note{position:absolute;left:12px;bottom:12px;z-index:500;margin:0;background:#fff;border:1px solid var(--line);border-radius:4px;padding:5px 9px;font-size:12.5px;font-weight:600;color:var(--ink-3)}
+.jl-map .leaflet-control-attribution{font-size:10.5px;background:rgba(255,255,255,.8)}
+.jl-map .leaflet-control-zoom a{color:var(--ink);font-weight:700}
+.jl-map .leaflet-tooltip{font:600 13px/1.2 var(--body);color:var(--ink);border:0;border-radius:4px;box-shadow:0 8px 20px -10px rgba(0,0,0,.5);padding:6px 9px}
+.tpin{background:none;border:0;display:flex;align-items:flex-end;justify-content:center}
+.tpin span{position:relative;display:grid;place-items:center;min-width:38px;height:38px;padding:0 9px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);background:var(--ink);box-shadow:0 0 0 3px #fff,0 10px 18px -8px rgba(0,0,0,.6);transition:background .2s,transform .25s var(--ease)}
+.tpin b{transform:rotate(45deg);font:800 16px/1 var(--cond);font-stretch:85%;color:#fff}
+.tpin:hover span{background:var(--blue-d)}
+.tpin.on span{background:var(--blue);transform:rotate(-45deg) scale(1.15)}
+.jl-filter{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;margin-top:22px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:6px;padding:12px 14px 12px 18px;font-size:15.5px;color:var(--ink)}
+.jl-filter[hidden]{display:none}
+.jl-filter svg{width:16px;height:16px;color:var(--blue);vertical-align:-3px;margin-right:6px}
+.jl-filter button{border:0;background:none;color:var(--blue);font:800 14px/1 var(--cond);font-stretch:80%;letter-spacing:.08em;text-transform:uppercase;padding:6px 4px;text-decoration:underline;text-underline-offset:4px}
+.jobs{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:28px}
+.job{position:relative;margin:0}
 .job.new{animation:jobIn .5s var(--ease) both}
 @keyframes jobIn{from{opacity:0;transform:translateY(14px)}}
-.pol{position:relative;display:block;background:#fff;padding:7px;box-shadow:0 10px 22px -12px rgba(0,0,0,.5);transform:rotate(-2deg);transition:transform .35s var(--ease)}
-.job:nth-child(even) .pol{transform:rotate(1.8deg)}
+.job-btn{position:relative;width:100%;height:100%;display:grid;grid-template-columns:190px 1fr;gap:24px;align-items:center;text-align:left;background:#fff;border:0;border-radius:4px;padding:46px 28px 26px 16px;color:var(--text);box-shadow:0 1px 0 rgba(18,21,24,.06),0 16px 30px -26px rgba(18,21,24,.5);transition:transform .3s var(--ease),box-shadow .3s}
+.job-btn:hover{transform:translateY(-3px);box-shadow:0 1px 0 rgba(18,21,24,.06),0 28px 44px -28px rgba(18,21,24,.55)}
+.stamp{position:absolute;top:12px;right:14px;background:var(--ink);color:#fff;border-radius:3px;padding:5px 9px 4px;font:800 12px/1 var(--cond);font-stretch:85%;letter-spacing:.12em;text-transform:uppercase;transform:rotate(-1.5deg)}
+.pol{position:relative;display:block;background:#fff;padding:6px;box-shadow:0 2px 4px rgba(0,0,0,.08),0 12px 22px -12px rgba(0,0,0,.45);transform:rotate(-2deg);transition:transform .35s var(--ease)}
+.job:nth-child(even) .pol{transform:rotate(1.6deg)}
 .job-btn:hover .pol{transform:rotate(0)}
 .pol img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
-.pcount{position:absolute;left:14px;bottom:14px;background:rgba(18,21,24,.85);color:#fff;border-radius:4px;padding:5px 8px;font:800 12px/1 var(--cond);font-stretch:85%;letter-spacing:.08em;text-transform:uppercase}
+.pol .go{position:absolute;right:12px;bottom:12px;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;opacity:0;transform:translateX(-6px);transition:.3s var(--ease)}
+.pol .go svg{width:17px;height:17px}
+.job-btn:hover .go{opacity:1;transform:none}
+.job-title{display:block;font:800 22px/1.04 var(--cond);font-stretch:74%;text-transform:uppercase;color:var(--ink)}
+.job-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:8px;font-size:14px;color:var(--muted)}
+.job-meta span{display:inline-flex;align-items:center;gap:5px}
+.job-meta .tn{color:var(--ink);font-weight:600}
+.job-meta svg{width:15px;height:15px;color:var(--blue)}
+.job-meta .ph svg{color:var(--muted)}
+.job-meta i{width:3px;height:3px;border-radius:50%;background:#b7bcc1}
+.job-desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--muted);font-size:15.5px;line-height:1.55;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.job-rev{display:block;margin-top:12px}
+.job-rev .rh{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:700;color:var(--ink)}
+.job-rev .rh svg{width:16px;height:16px}
+.job-rev .st{color:#f5a524;letter-spacing:1px;font-size:14px}
+.job-rev q{display:block;margin-top:3px;font-style:italic;color:var(--text);font-size:15px}
 .tag{display:inline-block;border:1.5px solid var(--blue);color:var(--blue);border-radius:4px;padding:4px 8px;font:800 12px/1 var(--cond);font-stretch:85%;letter-spacing:.1em;text-transform:uppercase}
-.job-title{display:block;font:800 21px/1.08 var(--cond);font-stretch:74%;text-transform:uppercase;color:var(--ink);margin:12px 0 7px}
-.where{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--ink)}
-.where svg{width:15px;height:15px;color:var(--blue)}
-.job-desc{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;color:var(--muted);font-size:15.5px;margin-top:10px;line-height:1.55}
 .jl-more{text-align:center;margin-top:36px}
-.jl-more .btn{border-color:#fff;color:#fff;background:transparent}
-.jl-more .btn:hover{background:#fff;color:var(--ink)}
-.jl-more .btn small{font:600 14px/1 var(--body);letter-spacing:0;text-transform:none;opacity:.75}
-.jl-note{text-align:center;font-size:13.5px;color:#8a9198;margin-top:22px}
+.jl-more[hidden]{display:none}
+.jl-more .btn{background:#fff;border:1.5px solid #d6d1c8;color:var(--ink);min-height:50px}
+.jl-more .btn:hover{border-color:var(--ink);background:var(--ink);color:#fff}
+.jl-note{text-align:center;font-size:13.5px;color:var(--muted);margin-top:20px}
 /* job viewer */
-.lb{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px}
+.lb{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:24px}
 .lb[hidden]{display:none}
-.lb-bg{position:absolute;inset:0;background:rgba(10,12,14,.82);backdrop-filter:blur(4px);animation:fade .25s both}
-.lb-panel{position:relative;width:min(1000px,100%);max-height:calc(100vh - 48px);display:grid;grid-template-columns:1.1fr 1fr;background:var(--paper);border-radius:10px;overflow:hidden;box-shadow:0 40px 80px -20px rgba(0,0,0,.8);animation:pop .35s var(--ease) both}
+.lb-bg{position:absolute;inset:0;background:rgba(18,21,24,.72);backdrop-filter:blur(3px);animation:fade .25s both}
+.lb-panel{position:relative;width:min(920px,100%);max-height:calc(100vh - 48px);display:grid;grid-template-columns:1.12fr 1fr;background:#fff;overflow:hidden;box-shadow:0 40px 80px -20px rgba(0,0,0,.7);animation:pop .35s var(--ease) both}
 @keyframes fade{from{opacity:0}}
 @keyframes pop{from{opacity:0;transform:translateY(16px) scale(.98)}}
-.lb-pics{background:var(--ink);padding:14px;overflow:auto;display:grid;gap:12px;align-content:center}
-.lb-pics img{width:100%;border:5px solid #fff;border-radius:3px}
-.lb-info{padding:42px 38px;overflow:auto}
-.lb-info h3{font-size:30px;margin:14px 0 10px}
-.lb-info .where{padding-bottom:16px;border-bottom:1px dashed #cfc8bb;margin-bottom:18px}
-.lb-info .where span{color:var(--muted);font-weight:500;margin-left:10px}
-.lb-info p{color:var(--text)}
-.lb-info .btn{margin-top:26px}
-.lb-x{position:absolute;top:14px;right:14px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:26px;line-height:1;display:grid;place-items:center}
-.lb-x:hover{background:var(--blue)}
+.lb-left{background:var(--ink-2);padding:14px 14px 22px;overflow:auto}
+.lb-main{background:#fff;padding:6px;box-shadow:0 14px 30px -16px rgba(0,0,0,.8)}
+.lb-main img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block}
+.lb-strip{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:12px 0 0;padding:0}
+.lb-strip button{width:72px;height:72px;padding:0;border:2px solid transparent;background:none;opacity:.6;transition:opacity .2s,border-color .2s}
+.lb-strip button:hover{opacity:1}
+.lb-strip button[aria-current="true"]{border-color:#fff;opacity:1}
+.lb-strip img{width:100%;height:100%;object-fit:cover}
+.lb-count{display:block;margin-top:14px;font:800 13px/1 var(--cond);font-stretch:85%;letter-spacing:.12em;text-transform:uppercase;color:#c3c9cf}
+.lb-info{padding:40px 34px 34px;overflow:auto}
+.lb-stamp{display:inline-flex;align-items:center;gap:8px;font:800 14px/1 var(--cond);font-stretch:85%;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+.lb-stamp svg{width:16px;height:16px}
+.lb-info h3{font:800 30px/1.12 var(--body);text-transform:none;letter-spacing:-.01em;margin:12px 0 12px;font-stretch:100%}
+.lb-where{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:18px;font:800 13.5px/1 var(--cond);font-stretch:85%;letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+.lb-where span{display:inline-flex;align-items:center;gap:6px}
+.lb-where svg{width:15px;height:15px;color:var(--blue)}
+.lb-where .svc{color:var(--muted)}
+.lb-info p{color:var(--text);margin:0}
+.lb-rev{margin:22px 0 0;background:var(--paper);border-left:4px solid var(--blue);border-radius:4px;padding:14px 18px}
+.lb-rev[hidden]{display:none}
+.lb-rev .rh{display:flex;align-items:center;gap:8px}
+.lb-rev .rh svg{width:16px;height:16px}
+.lb-rev .st{color:#f5a524;letter-spacing:2px}
+.lb-rev p{font-style:italic;margin:6px 0 4px!important}
+.lb-rev cite{font-style:normal;font-weight:700;font-size:14px;color:var(--ink)}
+.lb-info .btn{margin-top:24px}
+.lb-x{position:absolute;top:14px;right:14px;z-index:2;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:24px;line-height:1;display:grid;place-items:center;box-shadow:0 6px 16px -8px rgba(0,0,0,.4)}
+.lb-x:hover{background:var(--ink);color:#fff}
 body.lb-open{overflow:hidden}
 
 /* about */
@@ -360,8 +372,8 @@ footer{background:var(--ink);color:#b4bac0;font-size:15.5px;padding-top:80px}
 @media (prefers-reduced-motion:reduce){
   html,.track{scroll-behavior:auto}
   .rv{opacity:1;transform:none;transition:none}
-  .sticker,.pin.on .halo{animation:none}
-  #mapg,.a,.a p{transition:none}
+  .sticker{animation:none}
+  .a,.a p{transition:none}
   .job.new,.lb-bg,.lb-panel{animation:none}
 }
 
@@ -392,8 +404,7 @@ footer{background:var(--ink);color:#b4bac0;font-size:15.5px;padding-top:80px}
   .areas .wrap{grid-template-columns:1fr;gap:48px}
   .area-photo{max-width:620px}
   .lb-panel{grid-template-columns:1fr;overflow:auto}
-  .lb-pics{overflow:visible;grid-template-columns:1fr 1fr}
-  .lb-info{overflow:visible}
+  .lb-left,.lb-info{overflow:visible}
   .ft{grid-template-columns:1fr 1fr}
 }
 @media (max-width:720px){
@@ -419,22 +430,28 @@ footer{background:var(--ink);color:#b4bac0;font-size:15.5px;padding-top:80px}
   .trust ul{grid-template-columns:1fr 1fr;padding:24px 18px;gap:18px 0}
   .trust li{font-size:13.5px;flex-direction:column;text-align:center;gap:8px}
   .steps,.svc{grid-template-columns:1fr}
-  .job-btn{grid-template-columns:110px 1fr;gap:16px;padding:14px}
-  .job-title{font-size:18px;margin-top:8px}
-  .job-desc{-webkit-line-clamp:2;font-size:14.5px}
-  .pcount{left:10px;bottom:10px;font-size:10px;padding:4px 5px}
-  .jl-map{height:auto;aspect-ratio:1/0.82;margin-top:34px}
-  .jl-map>svg{width:76%;height:auto;left:44%}
-  .map-tip{display:none}
-  .jl-stats i:nth-of-type(n+2),.jl-stats span:nth-of-type(n+3){display:none}
-  .jl-stats{font-size:15px}
+  .job-btn{grid-template-columns:118px 1fr;gap:16px;padding:40px 16px 18px 12px;align-items:start}
+  .stamp{font-size:11px;top:10px;right:10px}
+  .job-title{font-size:18.5px}
+  .job-meta{font-size:13px}
+  .job-desc{font-size:14.5px;margin-top:12px;padding-top:12px}
+  .job-rev q{font-size:14px}
+  .jl-map{height:360px;margin-top:34px}
+  .tpin span{min-width:30px;height:30px;padding:0 7px}
+  .tpin b{font-size:14px}
+  .jl-map .st-label{display:none}
+  .jl-map .leaflet-tooltip.tlabel{font-size:12px}
+  .jl-fresh{font-size:15.5px}
+  .jl-fresh i:nth-of-type(n+2),.jl-fresh span:nth-of-type(n+3){display:none}
   .area-list{grid-template-columns:1fr 1fr}
   .area-photo .card{left:10px;bottom:-24px}
   .lb{padding:0;place-items:end center}
   .lb-panel{max-height:92vh;border-radius:14px 14px 0 0}
-  .lb-pics{grid-template-columns:1fr}
-  .lb-info{padding:28px 22px 34px}
+  .lb-left{padding:10px 10px 16px}
+  .lb-strip button{width:58px;height:58px}
+  .lb-info{padding:26px 22px 32px}
   .lb-info h3{font-size:24px}
+  .lb-info .btn{width:100%;white-space:normal;padding:12px 16px;line-height:1.2}
   .stack{height:420px}
   .stack .a{height:270px;width:80%}
   .stack .b{height:220px;width:64%}
@@ -456,9 +473,10 @@ footer{background:var(--ink);color:#b4bac0;font-size:15.5px;padding-top:80px}
   .g-chip{font-size:12px;padding-right:12px}
   .hero h1{font-size:42px}
   .btn{padding:0 18px;font-size:15px}
-  .town{padding:10px 12px;font-size:14px}
+  .job-btn{grid-template-columns:104px 1fr;gap:13px}
 }
 </style>
+<link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
 </head>
 <body>
 
@@ -479,6 +497,8 @@ footer{background:var(--ink);color:#b4bac0;font-size:15.5px;padding-top:80px}
     <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></g></symbol>
     <symbol id="i-truck" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.5h11v9h-11zM13.5 9.5h4l3 3.5v2.5h-7"/><circle cx="6.5" cy="17" r="1.8"/><circle cx="17" cy="17" r="1.8"/></g></symbol>
     <symbol id="i-target" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></g></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g></symbol>
+    <symbol id="i-photo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.6"/><path d="m4 18 5-5 4 4 3-3 4 4"/></g></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></symbol>
     <symbol id="i-dollar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M14.8 9.2c-.5-1-1.6-1.6-2.8-1.6-1.6 0-2.8.9-2.8 2.1 0 2.9 5.8 1.5 5.8 4.4 0 1.2-1.2 2.2-3 2.2-1.3 0-2.5-.6-3-1.7M12 6v1.6M12 16.3V18"/></g></symbol>
     <symbol id="i-leaf" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15"/><path d="M5 19c3-4 6-6.5 10-9"/></g></symbol>
@@ -582,52 +602,40 @@ footer{background:var(--ink);color:#b4bac0;font-size:15.5px;padding-top:80px}
   </div>
 </section>
 
-<!-- ============ JOB LOG: STRAIGHT FROM THE TRUCK (dark) ============ -->
-<!-- Job cards are rendered from the JOBS list in the script below. The entries are SAMPLES:
-     replace them with the client's real job posts (title, town, date, photos, write-up) before launch. -->
+<!-- ============ JOB LOG: STRAIGHT FROM THE TRUCK ============ -->
+<!-- Job cards and map pins are rendered from the JOBS list in the script below. The entries are SAMPLES:
+     replace them with the client's real job posts (title, town, date, photos, write-up, review) before launch.
+     Map: Leaflet (assets/vendor/leaflet) drawing US Census state/county outlines (assets/vendor/geo), no tile server or API key. -->
 <section class="jl" id="work">
   <div class="wrap">
-    <div class="head rv" style="margin-bottom:0">
-      <span class="jl-eyebrow"><svg><use href="#i-truck"/></svg>Straight from the truck</span>
+    <div class="head rv">
+      <span class="eyebrow jl-eyebrow"><svg><use href="#i-pin"/></svg>Straight from the truck</span>
       <h2>Recent septic work<br>in South Carolina</h2>
-      <p class="jl-stats" id="jlStats"></p>
+      <p class="jl-fresh" id="jlStats"></p>
     </div>
-    <div class="jl-map rv" id="jlMap">
-      <svg viewBox="-10 -10 620 500" role="img" aria-label="Map of South Carolina showing CS Septic service areas">
-      <defs>
-        <pattern id="mapdots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="4.5" r="1.6" fill="#7fa6ee" opacity=".45"/></pattern>
-        <clipPath id="sc"><path d="M6.1,80.9 L35.5,36.8 L75.9,26.5 L171.4,8.8 L289.0,14.7 L302.4,22.1 L320.8,45.6 L318.4,63.2 L455.5,66.2 L595.1,205.8 L538.8,257.3 L514.3,301.4 L465.3,345.5 L416.3,374.9 L367.3,404.3 L330.6,433.7 L306.1,463.1 L281.6,470.4 L278.0,463.1 L244.9,389.6 L220.4,330.8 L183.7,286.7 L146.9,242.6 L98.0,191.1 L61.2,125.0 L36.7,95.6 Z"/></clipPath>
-      </defs>
-      <g id="mapg">
-        <path d="M6.1,80.9 L35.5,36.8 L75.9,26.5 L171.4,8.8 L289.0,14.7 L302.4,22.1 L320.8,45.6 L318.4,63.2 L455.5,66.2 L595.1,205.8 L538.8,257.3 L514.3,301.4 L465.3,345.5 L416.3,374.9 L367.3,404.3 L330.6,433.7 L306.1,463.1 L281.6,470.4 L278.0,463.1 L244.9,389.6 L220.4,330.8 L183.7,286.7 L146.9,242.6 L98.0,191.1 L61.2,125.0 L36.7,95.6 Z" fill="#20262d" stroke="#a7adb3" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
-        <rect x="0" y="0" width="600" height="480" fill="url(#mapdots)" clip-path="url(#sc)"/>
-        <text x="70" y="150" fill="#a7adb3" font-family="Archivo, sans-serif" font-size="24" font-weight="800" letter-spacing="5" opacity=".5">SOUTH CAROLINA</text>
-        <g class="pin" data-town="Myrtle Beach" transform="translate(552,229)"><circle class="halo" r="8"/><circle class="dot" r="6"/><text x="-4" y="30" text-anchor="end">Myrtle Beach</text></g>
-        <g class="pin" data-town="Conway" transform="translate(532,207)"><circle class="halo" r="8"/><circle class="dot" r="5"/><text x="-10" y="-8" text-anchor="end">Conway</text></g>
-        <g class="pin" data-town="Florence" transform="translate(446,154)"><circle class="halo" r="8"/><circle class="dot" r="5"/><text x="-10" y="-8" text-anchor="end">Florence</text></g>
-        <g class="pin" data-town="Georgetown" transform="translate(503,276)"><circle class="halo" r="8"/><circle class="dot" r="5"/><text x="-10" y="4" text-anchor="end">Georgetown</text></g>
-        <g class="pin" data-town="Charleston" transform="translate(425,363)"><circle class="halo" r="8"/><circle class="dot" r="5"/><text x="10" y="16">Charleston</text></g>
-        <g class="pin" data-town="Summerville" transform="translate(394,328)"><circle class="halo" r="8"/><circle class="dot" r="5"/><text x="-10" y="4" text-anchor="end">Summerville</text></g>
-      </g>
-    </svg>
-      <span class="map-tip"><svg><use href="#i-pin"/></svg>Tap a town to see its jobs</span>
-      <div class="map-hud" id="mapHud" aria-live="polite"><i><svg><use href="#i-pin"/></svg></i><span><b id="hudN">0</b> jobs in <b id="hudTown">Myrtle Beach</b></span></div>
+    <div class="jl-map rv" id="jlMap" role="region" aria-label="Map of recent septic jobs by town">
+      <p class="jl-map-note">Pins mark towns, not addresses.</p>
     </div>
-    <div class="towns" id="jlTowns" role="group" aria-label="Filter jobs by town"></div>
+    <div class="jl-filter" id="jlFilter" hidden aria-live="polite"><span><svg><use href="#i-pin"/></svg>Showing <b id="jlFN"></b> in <b id="jlFT"></b></span><button type="button" id="jlAll">Show all towns</button></div>
     <div class="jobs" id="jlGrid"></div>
-    <div class="jl-more"><button class="btn" id="jlMore" type="button">Load more jobs <small id="jlMoreN"></small></button></div>
-    <p class="jl-note">Sample entries shown. Each card becomes a real job post with photos from the crew.</p>
+    <div class="jl-more" id="jlMoreWrap"><button class="btn" id="jlMore" type="button">Show me more <span id="jlMoreN"></span></button></div>
+    <p class="jl-note">Sample entries shown. Each card becomes a real job post with the crew’s own photos.</p>
   </div>
   <div class="lb" id="lb" hidden>
     <div class="lb-bg" data-close></div>
     <div class="lb-panel" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
       <button class="lb-x" type="button" data-close aria-label="Close">×</button>
-      <div class="lb-pics" id="lbPics"></div>
+      <div class="lb-left">
+        <div class="lb-main"><img id="lbImg" src="" alt=""></div>
+        <ul class="lb-strip" id="lbStrip"></ul>
+        <span class="lb-count" id="lbCount"></span>
+      </div>
       <div class="lb-info">
-        <span class="tag" id="lbTag">Sample job</span>
+        <span class="lb-stamp"><svg><use href="#i-cal"/></svg><span id="lbTag">Sample job</span></span>
         <h3 id="lbTitle"></h3>
-        <div class="where"><svg><use href="#i-pin"/></svg><b id="lbTown"></b><span id="lbSvc"></span></div>
+        <div class="lb-where"><span><svg><use href="#i-pin"/></svg><span id="lbTown"></span></span><span class="svc" id="lbSvc"></span></div>
         <p id="lbDesc"></p>
+        <blockquote class="lb-rev" id="lbRev" hidden><span class="rh"><svg><use href="#i-g"/></svg><span class="st" aria-label="5 stars">★★★★★</span></span><p id="lbRevQ"></p><cite id="lbRevBy"></cite></blockquote>
         <a class="btn btn-blue" href="tel:+15550100123"><svg><use href="#i-phone"/></svg>Need this done? Call (555) 010-0123</a>
       </div>
     </div>
@@ -635,7 +643,7 @@ footer{background:var(--ink);color:#b4bac0;font-size:15.5px;padding-top:80px}
 </section>
 
 <!-- ============ ABOUT ============ -->
-<section class="about bg-paper">
+<section class="about">
   <div class="wrap">
     <div class="stack rv">
       <figure class="a"><img src="assets/img/svc-new.jpg" alt="Excavator digging for a new septic system install" loading="lazy" width="500" height="333"><figcaption>new install day</figcaption></figure>
@@ -818,96 +826,126 @@ footer{background:var(--ink);color:#b4bac0;font-size:15.5px;padding-top:80px}
   });
 
   // ---- job log: "straight from the truck" ----
-  // SAMPLE entries. Swap in real jobs: { title, town, service, date, photos:[...], desc }
+  // SAMPLE entries. Swap in real jobs: { title, town, service, date:'2 days ago', photos:[...], desc, review:{ q, by } }
+  const TOWNS = {
+    'Myrtle Beach': [33.689, -78.887], 'Conway': [33.836, -79.048], 'Florence': [34.195, -79.763],
+    'Georgetown': [33.377, -79.294], 'Charleston': [32.776, -79.931], 'Summerville': [33.018, -80.176]
+  };
   const JOBS = [
-    { title: 'Effluent pump and float replaced', town: 'Myrtle Beach', service: 'Pumps & lift stations', photos: ['svc-pump.jpg'], desc: 'The high-water alarm kept going off overnight. We tested the floats, found a pump that had quit and swapped in a new pump and float, then ran the system through a full cycle.' },
-    { title: 'Failing drain field replaced', town: 'Florence', service: 'Drain fields', photos: ['svc-drainfield.jpg'], desc: 'A wet, smelly patch over the field and slow drains in the house. We traced it to saturated lines, dug out the old field, laid new lines in fresh stone and graded the yard back.' },
+    { title: 'Effluent pump and float replaced', town: 'Myrtle Beach', service: 'Pumps & lift stations', photos: ['svc-pump.jpg', 'step-inspect.jpg'], desc: 'The high-water alarm kept going off overnight. We tested the floats, found a pump that had quit and swapped in a new pump and float, then ran the system through a full cycle.', review: { q: 'Placeholder for a short Google review quote.', by: 'Sample review' } },
+    { title: 'Failing drain field replaced', town: 'Florence', service: 'Drain fields', photos: ['svc-drainfield.jpg', 'excavator.jpg'], desc: 'A wet, smelly patch over the field and slow drains in the house. We traced it to saturated lines, dug out the old field, laid new lines in fresh stone and graded the yard back.' },
     { title: 'Cracked inlet line repaired', town: 'Conway', service: 'Septic repair', photos: ['svc-repair.jpg'], desc: 'Slow drains through the whole house. A cracked inlet pipe at the tank was letting soil in. We cut out the damaged section, set new pipe and checked the baffle while the tank was open.' },
-    { title: 'Buried tank lid found, riser added', town: 'Georgetown', service: 'Risers & lids', photos: ['step-inspect.jpg', 'svc-riser.jpg'], desc: 'The lid was two feet down and nobody knew where. We located it, had the tank pumped and set a riser and lid at grade so the next service is a lift, not a dig.' },
-    { title: 'New conventional system installed', town: 'Conway', service: 'New septic systems', photos: ['svc-new.jpg', 'hero-tanks.jpg'], desc: 'A new build needed a full system. We handled the soil evaluation and permit, set a precast tank, installed the drain field and passed county inspection.' },
+    { title: 'Buried tank lid found, riser added', town: 'Georgetown', service: 'Risers & lids', photos: ['step-inspect.jpg', 'svc-riser.jpg'], desc: 'The lid was two feet down and nobody knew where. We located it, had the tank pumped and set a riser and lid at grade so the next service is a lift, not a dig.', review: { q: 'Placeholder for a short Google review quote.', by: 'Sample review' } },
+    { title: 'New conventional system installed', town: 'Conway', service: 'New septic systems', photos: ['svc-new.jpg', 'hero-tanks.jpg', 'excavator.jpg'], desc: 'A new build needed a full system. We handled the soil evaluation and permit, set a precast tank, installed the drain field and passed county inspection.' },
     { title: 'Aerobic unit serviced, aerator replaced', town: 'Summerville', service: 'Aerobic systems', photos: ['svc-aerobic.jpg'], desc: 'The aerobic alarm was on and the spray heads were weak. The aerator had failed. We replaced it, cleaned the spray heads and walked the owner through the control panel.' },
-    { title: 'Precast tank set for a new build', town: 'Florence', service: 'New septic systems', photos: ['hero-tanks.jpg'], desc: 'Tank delivered, set level on a compacted base and connected to the house line, ready for the drain field and inspection the next morning.' },
-    { title: 'Septic inspection before a home sale', town: 'Myrtle Beach', service: 'Septic repair', photos: ['step-inspect.jpg'], desc: 'A buyer needed the system checked before closing. We uncovered the tank, inspected the baffles and field and wrote up a plain-English report the same day.' },
-    { title: 'Risers and lids set on an older tank', town: 'Charleston', service: 'Risers & lids', photos: ['svc-riser.jpg'], desc: 'An older concrete tank with lids buried under the lawn. We set risers and secure lids at ground level and reseeded the disturbed area.' },
+    { title: 'Precast tank set for a new build', town: 'Florence', service: 'New septic systems', photos: ['hero-tanks.jpg', 'svc-new.jpg'], desc: 'Tank delivered, set level on a compacted base and connected to the house line, ready for the drain field and inspection the next morning.' },
+    { title: 'Septic inspection before a home sale', town: 'Myrtle Beach', service: 'Septic repair', photos: ['step-inspect.jpg'], desc: 'A buyer needed the system checked before closing. We uncovered the tank, inspected the baffles and field and wrote up a plain-English report the same day.', review: { q: 'Placeholder for a short Google review quote.', by: 'Sample review' } },
+    { title: 'Risers and lids set on an older tank', town: 'Charleston', service: 'Risers & lids', photos: ['svc-riser.jpg', 'brick-home.jpg'], desc: 'An older concrete tank with lids buried under the lawn. We set risers and secure lids at ground level and reseeded the disturbed area.' },
     { title: 'Yard restored after a line replacement', town: 'Charleston', service: 'Septic repair', photos: ['cc-crew.jpg'], desc: 'After replacing a collapsed line under the drive, the crew poured and finished the concrete so you can’t tell we were there.' },
     { title: 'Distribution box replaced', town: 'Summerville', service: 'Drain fields', photos: ['svc-drainfield.jpg', 'svc-repair.jpg'], desc: 'One side of the field was flooding while the other stayed dry. A settled distribution box was the cause. We set a new box level so flow splits evenly again.' },
     { title: 'Lift station alarm sorted out', town: 'Georgetown', service: 'Pumps & lift stations', photos: ['svc-pump.jpg'], desc: 'Alarm on, toilets slow. The control panel had a failed relay. We replaced it, tested the pump and floats and showed the owner what to watch for.' }
   ];
   const BATCH = 6, IMG = 'assets/img/';
-  const grid = document.getElementById('jlGrid'), more = document.getElementById('jlMore'), moreN = document.getElementById('jlMoreN');
-  const townsEl = document.getElementById('jlTowns');
-  const svg = document.querySelector('#jlMap>svg'), g = document.getElementById('mapg');
-  const hud = document.getElementById('mapHud'), hudTown = document.getElementById('hudTown'), hudN = document.getElementById('hudN');
-  const pins = [...svg.querySelectorAll('.pin')];
-  const esc = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const grid = document.getElementById('jlGrid'), more = document.getElementById('jlMore'), moreWrap = document.getElementById('jlMoreWrap'), moreN = document.getElementById('jlMoreN');
+  const fBar = document.getElementById('jlFilter');
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const counts = JOBS.reduce((m, j) => (m[j.town] = (m[j.town] || 0) + 1, m), {});
-  const townNames = pins.map(p => p.dataset.town).filter(t => counts[t]);
+  const townNames = Object.keys(TOWNS).filter(t => counts[t]);
+  const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
   let filter = '', shown = BATCH;
 
   document.getElementById('jlStats').innerHTML =
-    `<span><b>${JOBS.length}</b>recent jobs</span><i></i><span><b>${townNames.length}</b>towns</span><i></i><span>photos from the job</span><i></i><span>new jobs added weekly</span>`;
+    `<span><b>${JOBS.length}</b>sample jobs</span><i></i><span><b>${townNames.length}</b>towns</span><i></i><span>photos from every job</span>`;
 
-  // count badges on the map pins
-  const NS = 'http://www.w3.org/2000/svg';
-  pins.forEach(p => {
-    const n = counts[p.dataset.town] || 0; if (!n) { p.style.display = 'none'; return; }
-    const label = `${p.dataset.town} · ${n}`, w = 30 + label.length * 7.4, h = 28;
-    const side = { 'Conway': 'lu', 'Georgetown': 'l', 'Summerville': 'l', 'Myrtle Beach': 'rd' }[p.dataset.town] || 'ru';
-    const x = side[0] === 'l' ? -w - 10 : 10, y = side === 'rd' ? 6 : side === 'l' ? -h / 2 : -h - 8;
-    const cl = document.createElementNS(NS, 'g');
-    cl.setAttribute('class', 'cl'); cl.setAttribute('transform', `translate(${x},${y})`);
-    cl.innerHTML = `<g class="cli" style="transform-origin:${side[0] === 'l' ? '100%' : '0'} 50%"><rect width="${w}" height="${h}" rx="6"/><path class="hs" d="M8 15 13.5 10l5.5 5v5.5H8z"/><text x="25" y="19">${esc(p.dataset.town)} · <tspan class="n">${n}</tspan></text></g>`;
-    p.append(cl);
-    p.setAttribute('tabindex', '0'); p.setAttribute('role', 'button'); p.setAttribute('aria-label', `${n} jobs in ${p.dataset.town}`);
-  });
-
-  // town filter chips
-  townsEl.innerHTML = `<button class="town" data-town="" aria-pressed="true"><svg><use href="#i-target"/></svg>All towns <small>${JOBS.length}</small></button>` +
-    townNames.map(t => `<button class="town" data-town="${esc(t)}" aria-pressed="false"><svg><use href="#i-pin"/></svg>${esc(t)} <small>${counts[t]}</small></button>`).join('');
-  const chips = [...townsEl.children];
-
+  const G = '<svg aria-hidden="true"><use href="#i-g"/></svg>';
   function card(j, i, isNew) {
     const n = j.photos.length;
-    return `<article class="job${isNew ? ' new' : ''}" style="${isNew ? `animation-delay:${(i % BATCH) * 60}ms` : ''}"><button class="job-btn" type="button" data-i="${JOBS.indexOf(j)}" aria-label="View job: ${esc(j.title)} in ${esc(j.town)}, SC">
-      <span class="pol"><img src="${IMG + j.photos[0]}" alt="${esc(j.service)} job in ${esc(j.town)}, SC" loading="lazy" width="500" height="500">${n > 1 ? `<span class="pcount">${n} photos</span>` : ''}</span>
-      <span><span class="tag">${j.date ? esc(j.date) : 'Sample job'}</span><span class="job-title">${esc(j.title)}</span><span class="where"><svg><use href="#i-pin"/></svg>${esc(j.town)}, SC</span><span class="job-desc">${esc(j.desc)}</span></span>
+    return `<article class="job${isNew ? ' new' : ''}"${isNew ? ` style="animation-delay:${(i % BATCH) * 60}ms"` : ''}><button class="job-btn" type="button" data-i="${JOBS.indexOf(j)}" aria-label="View job: ${esc(j.title)} in ${esc(j.town)}, SC">
+      <span class="stamp">${esc(j.date || 'Sample job')}</span>
+      <span class="pol"><img src="${IMG + j.photos[0]}" alt="${esc(j.service)} job in ${esc(j.town)}, SC" loading="lazy" width="500" height="500"><span class="go"><svg><use href="#i-arrow"/></svg></span></span>
+      <span><span class="job-title">${esc(j.title)}</span>
+        <span class="job-meta"><span class="tn"><svg><use href="#i-pin"/></svg>${esc(j.town)}, SC</span><i></i><span class="ph"><svg><use href="#i-photo"/></svg>${plural(n, 'photo')}</span></span>
+        <span class="job-desc">${esc(j.desc)}</span>
+        ${j.review ? `<span class="job-rev"><span class="rh">${G}<span class="st" aria-label="5 stars">★★★★★</span>${esc(j.review.by)}</span><q>${esc(j.review.q)}</q></span>` : ''}
+      </span>
     </button></article>`;
   }
   function render(prev = 0) {
     const list = JOBS.filter(j => !filter || j.town === filter);
     if (!prev) grid.innerHTML = '';
-    grid.insertAdjacentHTML('beforeend', list.slice(prev, shown).map((j, i) => card(j, i, prev > 0 || filter)).join(''));
+    grid.insertAdjacentHTML('beforeend', list.slice(prev, shown).map((j, i) => card(j, i, prev > 0 || !!filter)).join(''));
     const left = list.length - Math.min(shown, list.length);
-    more.parentElement.hidden = left <= 0; moreN.textContent = `(${left} more)`;
+    moreWrap.hidden = left <= 0; moreN.textContent = `(${left} more)`;
   }
   more.addEventListener('click', () => { const prev = shown; shown += BATCH; render(prev); });
 
-  function focusTown(name) {
+  // map (Leaflet), built when the section comes near the viewport
+  let map, markers = {}, home, home0;
+  function setTown(name, fromMap) {
     filter = name; shown = BATCH; render();
-    chips.forEach(c => c.setAttribute('aria-pressed', String(c.dataset.town === name)));
-    pins.forEach(p => p.classList.toggle('on', p.dataset.town === name));
-    if (!name) { g.style.transform = ''; svg.classList.remove('zoomed'); hud.classList.remove('show'); return; }
-    const m = pins.find(p => p.dataset.town === name).transform.baseVal.consolidate().matrix, s = 2.2;
-    g.style.transform = `translate(${300 - s * m.e}px, ${240 - s * m.f}px) scale(${s})`;
-    svg.classList.add('zoomed'); hudTown.textContent = name; hudN.textContent = counts[name]; hud.classList.add('show');
+    Object.entries(markers).forEach(([t, m]) => { const el = m.getElement(); el && el.classList.toggle('on', t === name); });
+    fBar.hidden = !name;
+    if (name) { document.getElementById('jlFN').textContent = plural(counts[name], 'job'); document.getElementById('jlFT').textContent = name + ', SC'; }
+    if (map) name ? map.flyTo(TOWNS[name], 10, { duration: reduce ? 0 : 0.9 }) : map.flyToBounds(home0, Object.assign({ duration: reduce ? 0 : 0.9 }, map.getSize().x < 600 ? { paddingTopLeft: [96, 34], paddingBottomRight: [96, 30] } : { padding: [70, 70] }));
+    if (fromMap) fBar.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
   }
-  chips.forEach(c => c.addEventListener('click', () => focusTown(c.dataset.town === filter ? '' : c.dataset.town)));
-  pins.forEach(p => {
-    const go = () => { focusTown(p.dataset.town === filter ? '' : p.dataset.town); townsEl.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); };
-    p.addEventListener('click', go);
-    p.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
-  });
+  document.getElementById('jlAll').addEventListener('click', () => setTown(''));
+  function buildMap() {
+    if (map || !window.L || !window.SC_GEO) return;
+    const el = document.getElementById('jlMap');
+    map = L.map(el, { scrollWheelZoom: false, zoomSnap: 0.25, maxZoom: 11, attributionControl: true });
+    map.attributionControl.addAttribution('Boundaries: US Census Bureau');
+    const geo = window.SC_GEO;
+    L.geoJSON(geo.states, { interactive: false, style: f => f.properties.id === '45'
+      ? { color: '#2a3138', weight: 1.6, fillColor: '#ffffff', fillOpacity: 1 }
+      : { color: '#c9c4ba', weight: 1, fillColor: '#efebe4', fillOpacity: 1 } }).addTo(map);
+    L.geoJSON(geo.counties, { interactive: false, style: { color: '#d3d7dc', weight: .8 } }).addTo(map);
+    const sc = L.geoJSON(geo.states.features.find(f => f.properties.id === '45')).getBounds();
+    map.setMaxBounds(sc.pad(0.35));
+    home = L.latLngBounds(townNames.map(t => TOWNS[t]));
+    const narrow = el.clientWidth < 600; home0 = home;
+    const fit = narrow ? { paddingTopLeft: [96, 34], paddingBottomRight: [96, 30] } : { padding: [70, 70] };
+    map.fitBounds(home, Object.assign({ animate: false }, fit));
+    map.setMinZoom(map.getZoom() - 1);
+    L.marker([34.45, -80.55], { interactive: false, keyboard: false, icon: L.divIcon({ className: 'st-label', html: 'South Carolina', iconSize: [200, 20], iconAnchor: [100, 10] }) }).addTo(map);
+    townNames.forEach(t => {
+      const icon = L.divIcon({ className: 'tpin', html: `<span><b>${counts[t]}</b></span>`, iconSize: [40, 40], iconAnchor: [20, 46] });
+      const left = t === 'Conway' || t === 'Summerville';
+      const m = L.marker(TOWNS[t], { icon, keyboard: true, title: `${t}: ${plural(counts[t], 'job')}`, riseOnHover: true })
+        .bindTooltip(esc(t), { permanent: true, direction: left ? 'left' : 'right', offset: left ? [-20, -24] : [20, -24], className: 'tlabel' })
+        .on('click', () => setTown(filter === t ? '' : t, true)).addTo(map);
+      markers[t] = m;
+    });
+  }
+  function loadLeaflet() {
+    if (window.L && window.SC_GEO) return buildMap();
+    const add = (src, cb) => { const x = document.createElement('script'); x.src = src; x.onload = cb; document.head.append(x); };
+    add('assets/vendor/leaflet/leaflet.js', () => add('assets/vendor/geo/sc-geo.js', buildMap));
+  }
+  if ('IntersectionObserver' in window) {
+    const mo = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { mo.disconnect(); loadLeaflet(); } }, { rootMargin: '400px' });
+    mo.observe(document.getElementById('jlMap'));
+  } else loadLeaflet();
 
   // job viewer
-  const lb = document.getElementById('lb'); let lastFocus;
+  const lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'), strip = document.getElementById('lbStrip'); let lastFocus;
+  function showPhoto(j, i) {
+    lbImg.src = IMG + j.photos[i]; lbImg.alt = `${j.title}, photo ${i + 1} of ${j.photos.length}`;
+    [...strip.querySelectorAll('button')].forEach((b, k) => b.setAttribute('aria-current', String(k === i)));
+  }
   function openJob(j) {
     lastFocus = document.activeElement;
-    document.getElementById('lbPics').innerHTML = j.photos.map((f, i) => `<img src="${IMG + f}" alt="${esc(j.title)}, photo ${i + 1}">`).join('');
+    strip.innerHTML = j.photos.length > 1 ? j.photos.map((f, i) => `<li><button type="button" data-p="${i}" aria-label="Show photo ${i + 1} of ${j.photos.length}"><img src="${IMG + f}" alt=""></button></li>`).join('') : '';
+    strip.onclick = e => { const b = e.target.closest('button'); if (b) showPhoto(j, +b.dataset.p); };
+    showPhoto(j, 0);
+    document.getElementById('lbCount').textContent = `${plural(j.photos.length, 'photo')} from this job`;
     document.getElementById('lbTag').textContent = j.date || 'Sample job';
     document.getElementById('lbTitle').textContent = j.title;
     document.getElementById('lbTown').textContent = j.town + ', SC';
     document.getElementById('lbSvc').textContent = j.service;
     document.getElementById('lbDesc').textContent = j.desc;
+    const rv = document.getElementById('lbRev'); rv.hidden = !j.review;
+    if (j.review) { document.getElementById('lbRevQ').textContent = `“${j.review.q}”`; document.getElementById('lbRevBy').textContent = j.review.by; }
     lb.hidden = false; document.body.classList.add('lb-open'); lb.querySelector('.lb-x').focus();
   }
   function closeJob() { lb.hidden = true; document.body.classList.remove('lb-open'); lastFocus && lastFocus.focus(); }
