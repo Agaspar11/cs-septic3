@@ -7,7 +7,7 @@
 <meta name="description" content="CS Septic &amp; Services: septic repair, new septic systems, drain fields, aerobic systems, pumps &amp; lift stations, risers &amp; lids for South Carolina homeowners. Licensed, insured, locally owned. Call (555) 010-0123.">
 <link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/figtree-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/img/excavator.jpg" as="image">
+<link rel="preload" href="assets/img/hero-tanks.jpg" as="image">
 <style>
 @font-face{font-family:"Archivo";src:url(assets/fonts/archivo-var.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 @font-face{font-family:"Figtree";src:url(assets/fonts/figtree-var.woff2) format("woff2");font-weight:300 900;font-display:swap}
@@ -92,9 +92,10 @@ h3{font-size:22px;line-height:1.1;letter-spacing:.01em}
 
 /* ---------- hero (dark) ---------- */
 .hero{position:relative;background:var(--ink);color:#fff;overflow:hidden;isolation:isolate}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;z-index:-2}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:
-  radial-gradient(ellipse 60% 80% at 85% 40%,rgba(31,91,196,.28),transparent 70%),
-  repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 2px,transparent 2px 14px)}
+  linear-gradient(90deg,rgba(18,21,24,.95) 0%,rgba(18,21,24,.86) 42%,rgba(18,21,24,.55) 75%,rgba(18,21,24,.45) 100%),
+  linear-gradient(0deg,rgba(18,21,24,.7),transparent 30%)}
 .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;padding-top:76px;padding-bottom:96px}
 .g-chip{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--ink);border-radius:999px;padding:7px 16px 7px 8px;font-size:14.5px;font-weight:600;box-shadow:0 10px 30px -12px rgba(0,0,0,.6)}
 .g-chip .g{width:26px;height:26px}
@@ -105,9 +106,9 @@ h3{font-size:22px;line-height:1.1;letter-spacing:.01em}
 .hero h1 .s{color:var(--silver)}
 .hero .lede{font-size:19px;color:#d4d8dc;max-width:50ch;margin-top:22px}
 .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
-.hero-photo{position:relative;justify-self:end;width:100%;max-width:560px}
-.hero-photo .frame{border-radius:10px;overflow:hidden;aspect-ratio:5/4;box-shadow:0 40px 80px -30px rgba(0,0,0,.8);border:6px solid #fff;transform:rotate(1.5deg)}
-.hero-photo .frame img{width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+.hero-photo{position:relative;justify-self:end;width:100%;max-width:440px}
+.hero-photo .frame{border-radius:10px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 40px 80px -30px rgba(0,0,0,.8);border:6px solid #fff;transform:rotate(1.5deg)}
+.hero-photo .frame img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
 .sticker{position:absolute;top:-30px;right:-26px;width:124px;height:124px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;text-align:center;font:800 15px/1.05 var(--cond);font-stretch:78%;text-transform:uppercase;letter-spacing:.05em;transform:rotate(10deg);box-shadow:0 0 0 5px var(--ink),0 0 0 7px rgba(255,255,255,.35);animation:bob 5s ease-in-out infinite}
 .sticker small{display:block;font:600 22px/1 var(--hand);text-transform:none;letter-spacing:0;color:#dbe6fb;margin-top:4px}
 @keyframes bob{50%{transform:rotate(6deg) translateY(-4px)}}
@@ -149,18 +150,89 @@ section{padding:112px 0}
 .svc-foot{text-align:center;margin-top:44px;color:var(--muted)}
 .svc-foot a{color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 
-/* recent work */
-.jobs{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
-.job{display:grid;grid-template-columns:190px 1fr;gap:26px;align-items:center;background:var(--paper);border:1px solid #e9e3d8;border-radius:8px;padding:18px 26px 18px 18px}
-.job .pol{background:#fff;padding:7px 7px 24px;box-shadow:0 10px 22px -12px rgba(0,0,0,.45);transform:rotate(-2.5deg);transition:transform .35s var(--ease)}
-.job:nth-child(even) .pol{transform:rotate(2deg)}
-.job:hover .pol{transform:rotate(0) scale(1.03)}
-.job .pol img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+/* job log: straight from the truck (dark) */
+.jl{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+.jl::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 50% 40% at 50% 0,rgba(31,91,196,.25),transparent 70%)}
+.jl .wrap{position:relative}
+.jl h2{color:#fff}
+.jl-eyebrow{display:inline-flex;align-items:center;gap:8px;font:600 26px/1 var(--hand);color:var(--blue-l);margin-bottom:10px;transform:rotate(-2deg)}
+.jl-eyebrow svg{width:24px;height:24px}
+.jl-stats{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 12px;margin-top:18px;color:#b9c0c7;font-size:17px}
+.jl-stats b{font:800 22px/1 var(--cond);font-stretch:80%;color:#fff;margin-right:4px}
+.jl-stats i{width:5px;height:5px;border-radius:50%;background:var(--blue-l)}
+.jl-map{position:relative;height:440px;margin-top:44px;border-radius:10px;overflow:hidden;background:#1a1f25;border:1px solid rgba(255,255,255,.1)}
+.jl-map>svg{position:absolute;left:50%;top:50%;height:92%;width:auto;transform:translate(-50%,-50%);overflow:visible}
+#mapg{transition:transform 1s var(--ease);transform-origin:0 0}
+.pin{cursor:pointer}
+.pin .halo{fill:var(--blue);opacity:0}
+.pin .dot{fill:#d5dbe2;stroke:#fff;stroke-width:2;transition:fill .3s}
+.pin>text{display:none}
+.pin .cl rect{fill:#fff;stroke:rgba(18,21,24,.15);transition:fill .3s}
+.pin .cl text{fill:var(--ink);font:700 14px var(--body)}
+.pin .cl text b,.pin .cl .n{font-weight:800}
+.cli{transition:transform 1s var(--ease);transform-box:fill-box}
+.zoomed .cli{transform:scale(.55)}
+.pin .cl .hs{fill:var(--blue);transition:fill .3s}
+.pin:hover .cl rect{fill:#e8effb}
+.pin.on .dot{fill:var(--blue)}
+.pin.on .cl rect{fill:var(--blue);stroke:var(--blue)}
+.pin.on .cl text,.pin.on .cl .hs{fill:#fff}
+.pin.on .halo{animation:pulse 1.8s ease-out infinite}
+.zoomed .pin:not(.on){opacity:.45}
+@keyframes pulse{0%{opacity:.6;r:8}100%{opacity:0;r:30}}
+.map-hud{position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:10px;background:#fff;color:var(--ink);border-radius:6px;padding:8px 14px 8px 8px;font-size:14px;font-weight:600;opacity:0;transform:translateY(8px);transition:.4s var(--ease)}
+.map-hud.show{opacity:1;transform:none}
+.map-hud i{width:28px;height:28px;border-radius:4px;background:var(--blue);color:#fff;display:grid;place-items:center}
+.map-hud i svg{width:15px;height:15px}
+.map-tip{position:absolute;right:16px;top:16px;font-size:13px;color:#9aa1a8;display:flex;align-items:center;gap:6px}
+.map-tip svg{width:14px;height:14px}
+.towns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:26px 0 30px}
+.town{display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border-radius:var(--r);border:1.5px solid rgba(255,255,255,.2);background:rgba(255,255,255,.04);color:#fff;font-weight:600;font-size:15px;transition:background .2s,border-color .2s}
+.town svg{width:15px;height:15px;color:var(--blue-l)}
+.town small{font:800 13px/1 var(--cond);font-stretch:85%;background:rgba(255,255,255,.12);border-radius:4px;padding:3px 6px}
+.town:hover{border-color:#fff}
+.town[aria-pressed="true"]{background:var(--blue);border-color:var(--blue)}
+.town[aria-pressed="true"] svg{color:#fff}
+.jobs{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.job{margin:0}
+.job[hidden]{display:none}
+.job-btn{width:100%;height:100%;display:grid;grid-template-columns:200px 1fr;gap:26px;align-items:center;text-align:left;background:var(--paper);border:0;border-radius:8px;padding:16px 26px 16px 16px;color:var(--text);transition:transform .3s var(--ease),box-shadow .3s}
+.job-btn:hover{transform:translateY(-4px);box-shadow:0 26px 40px -24px rgba(0,0,0,.8)}
+.job.new{animation:jobIn .5s var(--ease) both}
+@keyframes jobIn{from{opacity:0;transform:translateY(14px)}}
+.pol{position:relative;display:block;background:#fff;padding:7px;box-shadow:0 10px 22px -12px rgba(0,0,0,.5);transform:rotate(-2deg);transition:transform .35s var(--ease)}
+.job:nth-child(even) .pol{transform:rotate(1.8deg)}
+.job-btn:hover .pol{transform:rotate(0)}
+.pol img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+.pcount{position:absolute;left:14px;bottom:14px;background:rgba(18,21,24,.85);color:#fff;border-radius:4px;padding:5px 8px;font:800 12px/1 var(--cond);font-stretch:85%;letter-spacing:.08em;text-transform:uppercase}
 .tag{display:inline-block;border:1.5px solid var(--blue);color:var(--blue);border-radius:4px;padding:4px 8px;font:800 12px/1 var(--cond);font-stretch:85%;letter-spacing:.1em;text-transform:uppercase}
-.job h3{font-size:21px;margin:12px 0 6px}
-.job .where{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--ink)}
-.job .where svg{width:15px;height:15px;color:var(--blue)}
-.job p{color:var(--muted);font-size:15.5px;margin-top:10px;line-height:1.55}
+.job-title{display:block;font:800 21px/1.08 var(--cond);font-stretch:74%;text-transform:uppercase;color:var(--ink);margin:12px 0 7px}
+.where{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--ink)}
+.where svg{width:15px;height:15px;color:var(--blue)}
+.job-desc{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;color:var(--muted);font-size:15.5px;margin-top:10px;line-height:1.55}
+.jl-more{text-align:center;margin-top:36px}
+.jl-more .btn{border-color:#fff;color:#fff;background:transparent}
+.jl-more .btn:hover{background:#fff;color:var(--ink)}
+.jl-more .btn small{font:600 14px/1 var(--body);letter-spacing:0;text-transform:none;opacity:.75}
+.jl-note{text-align:center;font-size:13.5px;color:#8a9198;margin-top:22px}
+/* job viewer */
+.lb{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px}
+.lb[hidden]{display:none}
+.lb-bg{position:absolute;inset:0;background:rgba(10,12,14,.82);backdrop-filter:blur(4px);animation:fade .25s both}
+.lb-panel{position:relative;width:min(1000px,100%);max-height:calc(100vh - 48px);display:grid;grid-template-columns:1.1fr 1fr;background:var(--paper);border-radius:10px;overflow:hidden;box-shadow:0 40px 80px -20px rgba(0,0,0,.8);animation:pop .35s var(--ease) both}
+@keyframes fade{from{opacity:0}}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.98)}}
+.lb-pics{background:var(--ink);padding:14px;overflow:auto;display:grid;gap:12px;align-content:center}
+.lb-pics img{width:100%;border:5px solid #fff;border-radius:3px}
+.lb-info{padding:42px 38px;overflow:auto}
+.lb-info h3{font-size:30px;margin:14px 0 10px}
+.lb-info .where{padding-bottom:16px;border-bottom:1px dashed #cfc8bb;margin-bottom:18px}
+.lb-info .where span{color:var(--muted);font-weight:500;margin-left:10px}
+.lb-info p{color:var(--text)}
+.lb-info .btn{margin-top:26px}
+.lb-x{position:absolute;top:14px;right:14px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:26px;line-height:1;display:grid;place-items:center}
+.lb-x:hover{background:var(--blue)}
+body.lb-open{overflow:hidden}
 
 /* about */
 .about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
@@ -206,34 +278,20 @@ section{padding:112px 0}
 .dots button{width:9px;height:9px;padding:0;border:0;border-radius:99px;background:#cfd3d8;transition:width .3s var(--ease),background .3s}
 .dots button[aria-current="true"]{width:26px;background:var(--blue)}
 
-/* service area (dark band) */
-.areas{background:var(--ink);color:#fff;position:relative;overflow:hidden}
-.areas::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 50% 70% at 72% 50%,rgba(31,91,196,.22),transparent 70%)}
-.areas .wrap{position:relative;display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:center}
-.areas h2{color:#fff;font-size:clamp(34px,3.8vw,48px)}
-.areas p.lead{color:#c9ced3;margin-top:20px;max-width:46ch}
-.towns{display:flex;flex-wrap:wrap;gap:10px;margin:30px 0 34px}
-.town{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:var(--r);border:1.5px solid rgba(255,255,255,.22);background:rgba(255,255,255,.04);color:#fff;font-weight:600;font-size:15px;transition:background .2s,border-color .2s,transform .15s}
-.town svg{width:15px;height:15px;color:var(--blue-l)}
-.town:hover{border-color:#fff}
-.town[aria-pressed="true"]{background:var(--blue);border-color:var(--blue)}
-.town[aria-pressed="true"] svg{color:#fff}
-.areas .note{font-size:14px;color:#9aa1a8;margin-top:18px}
-.map{position:relative;aspect-ratio:620/500;border-radius:10px;overflow:hidden;background:var(--ink-2);border:1px solid rgba(255,255,255,.08)}
-.map>svg{position:absolute;inset:6%;width:88%;height:88%;overflow:visible}
-#mapg{transition:transform 1s var(--ease);transform-origin:0 0}
-.pin{cursor:pointer}
-.pin .halo{fill:var(--blue);opacity:0}
-.pin .dot{fill:#d5dbe2;stroke:#fff;stroke-width:2;transition:fill .3s}
-.pin text{fill:#e9edf1;font:700 13px var(--body);transition:opacity .3s}
-.pin.on .dot{fill:var(--blue)}
-.pin.on .halo{animation:pulse 1.8s ease-out infinite}
-.zoomed .pin:not(.on) text{opacity:0}
-@keyframes pulse{0%{opacity:.6;r:8}100%{opacity:0;r:30}}
-.map-hud{position:absolute;left:18px;bottom:18px;display:flex;align-items:center;gap:10px;background:#fff;color:var(--ink);border-radius:6px;padding:8px 14px 8px 8px;font-size:14px;font-weight:600;opacity:0;transform:translateY(8px);transition:.4s var(--ease)}
-.map-hud.show{opacity:1;transform:none}
-.map-hud i{width:28px;height:28px;border-radius:4px;background:var(--blue);color:#fff;display:grid;place-items:center}
-.map-hud i svg{width:15px;height:15px}
+/* service areas (light) */
+.areas .wrap{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.areas p.lead{color:var(--muted);margin-top:18px;max-width:48ch}
+.area-list{list-style:none;padding:0;margin:28px 0 34px;display:grid;grid-template-columns:repeat(2,1fr);gap:12px 24px}
+.area-list li{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--ink);padding-bottom:12px;border-bottom:1px solid var(--line)}
+.area-list svg{width:17px;height:17px;color:var(--blue)}
+.area-photo{position:relative}
+.area-photo .frame{border-radius:10px;overflow:hidden;aspect-ratio:4/3;box-shadow:0 30px 60px -30px rgba(18,21,24,.6)}
+.area-photo .frame img{width:100%;height:100%;object-fit:cover}
+.area-photo .card{position:absolute;left:-26px;bottom:26px;background:#fff;border-radius:8px;padding:16px 20px;box-shadow:0 20px 40px -18px rgba(0,0,0,.45);display:flex;align-items:center;gap:12px}
+.area-photo .card b{display:block;font:800 17px/1.1 var(--cond);font-stretch:80%;text-transform:uppercase;letter-spacing:.03em;color:var(--ink)}
+.area-photo .card span{font-size:13.5px;color:var(--muted)}
+.area-photo .card .ic{width:42px;height:42px;border-radius:6px;background:#e8effb;color:var(--blue);display:grid;place-items:center}
+.area-photo .card .ic svg{width:22px;height:22px}
 
 /* promise */
 .promise{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;text-align:center}
@@ -304,6 +362,7 @@ footer{background:var(--ink);color:#b4bac0;font-size:15.5px;padding-top:80px}
   .rv{opacity:1;transform:none;transition:none}
   .sticker,.pin.on .halo{animation:none}
   #mapg,.a,.a p{transition:none}
+  .job.new,.lb-bg,.lb-panel{animation:none}
 }
 
 /* ---------- responsive ---------- */
@@ -320,7 +379,8 @@ footer{background:var(--ink);color:#b4bac0;font-size:15.5px;padding-top:80px}
   .hdr-call{margin-left:auto}
   .menu{display:grid}
   .hero .wrap{grid-template-columns:1fr;gap:70px;padding-top:56px}
-  .hero-photo{justify-self:center;max-width:620px}
+  .hero-photo{justify-self:center;max-width:420px}
+  .hero::before{background:linear-gradient(180deg,rgba(18,21,24,.88),rgba(18,21,24,.8))}
   .trust ul{grid-template-columns:repeat(2,1fr);row-gap:22px}
   .trust li:nth-child(3){border-left:0}
   .steps,.svc{grid-template-columns:repeat(2,1fr)}
@@ -329,7 +389,11 @@ footer{background:var(--ink);color:#b4bac0;font-size:15.5px;padding-top:80px}
   .about .wrap{grid-template-columns:1fr;gap:56px}
   .stack{max-width:560px;width:100%;margin:0 auto}
   .rev{flex-basis:calc((100% - 22px)/2)}
-  .areas .wrap{grid-template-columns:1fr;gap:44px}
+  .areas .wrap{grid-template-columns:1fr;gap:48px}
+  .area-photo{max-width:620px}
+  .lb-panel{grid-template-columns:1fr;overflow:auto}
+  .lb-pics{overflow:visible;grid-template-columns:1fr 1fr}
+  .lb-info{overflow:visible}
   .ft{grid-template-columns:1fr 1fr}
 }
 @media (max-width:720px){
@@ -355,8 +419,22 @@ footer{background:var(--ink);color:#b4bac0;font-size:15.5px;padding-top:80px}
   .trust ul{grid-template-columns:1fr 1fr;padding:24px 18px;gap:18px 0}
   .trust li{font-size:13.5px;flex-direction:column;text-align:center;gap:8px}
   .steps,.svc{grid-template-columns:1fr}
-  .job{grid-template-columns:1fr;padding:18px}
-  .job .pol{max-width:240px}
+  .job-btn{grid-template-columns:110px 1fr;gap:16px;padding:14px}
+  .job-title{font-size:18px;margin-top:8px}
+  .job-desc{-webkit-line-clamp:2;font-size:14.5px}
+  .pcount{left:10px;bottom:10px;font-size:10px;padding:4px 5px}
+  .jl-map{height:auto;aspect-ratio:1/0.82;margin-top:34px}
+  .jl-map>svg{width:76%;height:auto;left:44%}
+  .map-tip{display:none}
+  .jl-stats i:nth-of-type(n+2),.jl-stats span:nth-of-type(n+3){display:none}
+  .jl-stats{font-size:15px}
+  .area-list{grid-template-columns:1fr 1fr}
+  .area-photo .card{left:10px;bottom:-24px}
+  .lb{padding:0;place-items:end center}
+  .lb-panel{max-height:92vh;border-radius:14px 14px 0 0}
+  .lb-pics{grid-template-columns:1fr}
+  .lb-info{padding:28px 22px 34px}
+  .lb-info h3{font-size:24px}
   .stack{height:420px}
   .stack .a{height:270px;width:80%}
   .stack .b{height:220px;width:64%}
@@ -399,6 +477,8 @@ footer{background:var(--ink);color:#b4bac0;font-size:15.5px;padding-top:80px}
     <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M10.5 7.5v6M7.5 10.5h6"/></g></symbol>
     <symbol id="i-done" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8.5 12.5 2.5 2.5 5-5.5"/></g></symbol>
     <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></g></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.5h11v9h-11zM13.5 9.5h4l3 3.5v2.5h-7"/><circle cx="6.5" cy="17" r="1.8"/><circle cx="17" cy="17" r="1.8"/></g></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></g></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></symbol>
     <symbol id="i-dollar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M14.8 9.2c-.5-1-1.6-1.6-2.8-1.6-1.6 0-2.8.9-2.8 2.1 0 2.9 5.8 1.5 5.8 4.4 0 1.2-1.2 2.2-3 2.2-1.3 0-2.5-.6-3-1.7M12 6v1.6M12 16.3V18"/></g></symbol>
     <symbol id="i-leaf" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15"/><path d="M5 19c3-4 6-6.5 10-9"/></g></symbol>
@@ -438,6 +518,7 @@ footer{background:var(--ink);color:#b4bac0;font-size:15.5px;padding-top:80px}
 
 <!-- ============ HERO (dark) ============ -->
 <section class="hero" style="padding:0">
+  <img class="hero-bg" src="assets/img/hero-tanks.jpg" alt="" width="2000" height="1083" fetchpriority="high">
   <div class="wrap">
     <div>
       <a class="g-chip" href="#reviews"><svg class="g"><use href="#i-g"/></svg><b>5.0</b><span class="stars" aria-label="5 out of 5 stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><span>120+ Google reviews</span></a>
@@ -450,7 +531,7 @@ footer{background:var(--ink);color:#b4bac0;font-size:15.5px;padding-top:80px}
       </div>
     </div>
     <div class="hero-photo">
-      <div class="frame"><img src="assets/img/excavator.jpg" alt="CS Septic excavator on a South Carolina job site with precast septic tanks staged nearby" width="1200" height="1269"></div>
+      <div class="frame"><img src="assets/img/step-inspect.jpg" alt="Crew digging down to a septic tank on a South Carolina job" width="500" height="667"></div>
       <div class="sticker" aria-hidden="true"><div>Free<br>Estimates<small>no pressure</small></div></div>
       <div class="photo-badge"><span class="ic"><svg><use href="#i-shield"/></svg></span><div><b>Licensed &amp; Insured</b><span>Locally owned in South Carolina</span></div></div>
     </div>
@@ -501,20 +582,54 @@ footer{background:var(--ink);color:#b4bac0;font-size:15.5px;padding-top:80px}
   </div>
 </section>
 
-<!-- ============ RECENT WORK ============ -->
-<!-- Placeholder job cards: replace with the client's real job posts (photo, date, town, short write-up) before launch -->
-<section id="work">
+<!-- ============ JOB LOG: STRAIGHT FROM THE TRUCK (dark) ============ -->
+<!-- Job cards are rendered from the JOBS list in the script below. The entries are SAMPLES:
+     replace them with the client's real job posts (title, town, date, photos, write-up) before launch. -->
+<section class="jl" id="work">
   <div class="wrap">
-    <div class="head rv">
-      <span class="eyebrow">Straight from the job site</span>
+    <div class="head rv" style="margin-bottom:0">
+      <span class="jl-eyebrow"><svg><use href="#i-truck"/></svg>Straight from the truck</span>
       <h2>Recent septic work<br>in South Carolina</h2>
-      <p>Real jobs, real photos. A few examples of what a CS Septic visit looks like.</p>
+      <p class="jl-stats" id="jlStats"></p>
     </div>
-    <div class="jobs">
-      <article class="job rv"><div class="pol"><img src="assets/img/step-inspect.jpg" alt="Crew digging down to a buried septic tank lid" loading="lazy" width="500" height="667"></div><div><span class="tag">Sample job</span><h3>Buried tank lid found, riser added</h3><span class="where"><svg><use href="#i-pin"/></svg>Town, SC</span><p>Example write-up: the lid was two feet down and hard to find. We located it, pumped the tank and set a riser so the next service is a lift, not a dig.</p></div></article>
-      <article class="job rv"><div class="pol"><img src="assets/img/svc-drainfield.jpg" alt="Open drain field trench during a repair" loading="lazy" width="500" height="333"></div><div><span class="tag">Sample job</span><h3>Failing drain field replaced</h3><span class="where"><svg><use href="#i-pin"/></svg>Town, SC</span><p>Example write-up: a wet, smelly patch in the yard. We traced it to a saturated field, replaced the lines and graded the yard back.</p></div></article>
-      <article class="job rv"><div class="pol"><img src="assets/img/svc-repair.jpg" alt="Exposed septic inlet pipes during a repair" loading="lazy" width="500" height="333"></div><div><span class="tag">Sample job</span><h3>Cracked inlet line repaired</h3><span class="where"><svg><use href="#i-pin"/></svg>Town, SC</span><p>Example write-up: slow drains through the whole house. A cracked inlet pipe at the tank was the culprit, cut out and replaced the same day.</p></div></article>
-      <article class="job rv"><div class="pol"><img src="assets/img/svc-pump.jpg" alt="Technician working on a pump control panel" loading="lazy" width="500" height="333"></div><div><span class="tag">Sample job</span><h3>Lift station alarm sorted out</h3><span class="where"><svg><use href="#i-pin"/></svg>Town, SC</span><p>Example write-up: the alarm was going off at night. We tested the floats, replaced a failed pump and walked the homeowner through the panel.</p></div></article>
+    <div class="jl-map rv" id="jlMap">
+      <svg viewBox="-10 -10 620 500" role="img" aria-label="Map of South Carolina showing CS Septic service areas">
+      <defs>
+        <pattern id="mapdots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="4.5" r="1.6" fill="#7fa6ee" opacity=".45"/></pattern>
+        <clipPath id="sc"><path d="M6.1,80.9 L35.5,36.8 L75.9,26.5 L171.4,8.8 L289.0,14.7 L302.4,22.1 L320.8,45.6 L318.4,63.2 L455.5,66.2 L595.1,205.8 L538.8,257.3 L514.3,301.4 L465.3,345.5 L416.3,374.9 L367.3,404.3 L330.6,433.7 L306.1,463.1 L281.6,470.4 L278.0,463.1 L244.9,389.6 L220.4,330.8 L183.7,286.7 L146.9,242.6 L98.0,191.1 L61.2,125.0 L36.7,95.6 Z"/></clipPath>
+      </defs>
+      <g id="mapg">
+        <path d="M6.1,80.9 L35.5,36.8 L75.9,26.5 L171.4,8.8 L289.0,14.7 L302.4,22.1 L320.8,45.6 L318.4,63.2 L455.5,66.2 L595.1,205.8 L538.8,257.3 L514.3,301.4 L465.3,345.5 L416.3,374.9 L367.3,404.3 L330.6,433.7 L306.1,463.1 L281.6,470.4 L278.0,463.1 L244.9,389.6 L220.4,330.8 L183.7,286.7 L146.9,242.6 L98.0,191.1 L61.2,125.0 L36.7,95.6 Z" fill="#20262d" stroke="#a7adb3" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+        <rect x="0" y="0" width="600" height="480" fill="url(#mapdots)" clip-path="url(#sc)"/>
+        <text x="70" y="150" fill="#a7adb3" font-family="Archivo, sans-serif" font-size="24" font-weight="800" letter-spacing="5" opacity=".5">SOUTH CAROLINA</text>
+        <g class="pin" data-town="Myrtle Beach" transform="translate(552,229)"><circle class="halo" r="8"/><circle class="dot" r="6"/><text x="-4" y="30" text-anchor="end">Myrtle Beach</text></g>
+        <g class="pin" data-town="Conway" transform="translate(532,207)"><circle class="halo" r="8"/><circle class="dot" r="5"/><text x="-10" y="-8" text-anchor="end">Conway</text></g>
+        <g class="pin" data-town="Florence" transform="translate(446,154)"><circle class="halo" r="8"/><circle class="dot" r="5"/><text x="-10" y="-8" text-anchor="end">Florence</text></g>
+        <g class="pin" data-town="Georgetown" transform="translate(503,276)"><circle class="halo" r="8"/><circle class="dot" r="5"/><text x="-10" y="4" text-anchor="end">Georgetown</text></g>
+        <g class="pin" data-town="Charleston" transform="translate(425,363)"><circle class="halo" r="8"/><circle class="dot" r="5"/><text x="10" y="16">Charleston</text></g>
+        <g class="pin" data-town="Summerville" transform="translate(394,328)"><circle class="halo" r="8"/><circle class="dot" r="5"/><text x="-10" y="4" text-anchor="end">Summerville</text></g>
+      </g>
+    </svg>
+      <span class="map-tip"><svg><use href="#i-pin"/></svg>Tap a town to see its jobs</span>
+      <div class="map-hud" id="mapHud" aria-live="polite"><i><svg><use href="#i-pin"/></svg></i><span><b id="hudN">0</b> jobs in <b id="hudTown">Myrtle Beach</b></span></div>
+    </div>
+    <div class="towns" id="jlTowns" role="group" aria-label="Filter jobs by town"></div>
+    <div class="jobs" id="jlGrid"></div>
+    <div class="jl-more"><button class="btn" id="jlMore" type="button">Load more jobs <small id="jlMoreN"></small></button></div>
+    <p class="jl-note">Sample entries shown. Each card becomes a real job post with photos from the crew.</p>
+  </div>
+  <div class="lb" id="lb" hidden>
+    <div class="lb-bg" data-close></div>
+    <div class="lb-panel" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+      <button class="lb-x" type="button" data-close aria-label="Close">×</button>
+      <div class="lb-pics" id="lbPics"></div>
+      <div class="lb-info">
+        <span class="tag" id="lbTag">Sample job</span>
+        <h3 id="lbTitle"></h3>
+        <div class="where"><svg><use href="#i-pin"/></svg><b id="lbTown"></b><span id="lbSvc"></span></div>
+        <p id="lbDesc"></p>
+        <a class="btn btn-blue" href="tel:+15550100123"><svg><use href="#i-phone"/></svg>Need this done? Call (555) 010-0123</a>
+      </div>
     </div>
   </div>
 </section>
@@ -572,41 +687,26 @@ footer{background:var(--ink);color:#b4bac0;font-size:15.5px;padding-top:80px}
 
 <!-- ============ SERVICE AREA (dark) ============ -->
 <!-- Placeholder towns (843 area): confirm the client's real service area before launch -->
-<section class="areas on-dark" id="areas">
+<section class="areas bg-mist" id="areas">
   <div class="wrap">
     <div class="rv">
-      <span class="eyebrow">Where we work</span>
-      <h2>Serving homeowners across South Carolina</h2>
-      <p class="lead">Based here and working here every day. Tap a town to see it on the map, and if yours isn't listed, call anyway.</p>
-      <div class="towns" role="group" aria-label="Service area towns">
-        <button class="town" data-town="Myrtle Beach" aria-pressed="false"><svg><use href="#i-pin"/></svg>Myrtle Beach</button>
-        <button class="town" data-town="Conway" aria-pressed="false"><svg><use href="#i-pin"/></svg>Conway</button>
-        <button class="town" data-town="Florence" aria-pressed="false"><svg><use href="#i-pin"/></svg>Florence</button>
-        <button class="town" data-town="Georgetown" aria-pressed="false"><svg><use href="#i-pin"/></svg>Georgetown</button>
-        <button class="town" data-town="Charleston" aria-pressed="false"><svg><use href="#i-pin"/></svg>Charleston</button>
-        <button class="town" data-town="Summerville" aria-pressed="false"><svg><use href="#i-pin"/></svg>Summerville</button>
-      </div>
+      <span class="bar"></span>
+      <span class="eyebrow">Service areas</span>
+      <h2>Proudly serving our South Carolina neighbors</h2>
+      <p class="lead">We live and work here, so we know the local soils, water tables and county permitting. If your town isn't listed, call anyway.</p>
+      <ul class="area-list">
+        <li><svg><use href="#i-pin"/></svg>Myrtle Beach</li>
+        <li><svg><use href="#i-pin"/></svg>Conway</li>
+        <li><svg><use href="#i-pin"/></svg>Florence</li>
+        <li><svg><use href="#i-pin"/></svg>Georgetown</li>
+        <li><svg><use href="#i-pin"/></svg>Charleston</li>
+        <li><svg><use href="#i-pin"/></svg>Summerville</li>
+      </ul>
       <a class="btn btn-blue" href="tel:+15550100123"><svg><use href="#i-phone"/></svg>Call (555) 010-0123</a>
     </div>
-    <div class="map rv">
-      <svg viewBox="-10 -10 620 500" role="img" aria-label="Map of South Carolina showing CS Septic service areas">
-      <defs>
-        <pattern id="mapdots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="4.5" r="1.6" fill="#7fa6ee" opacity=".45"/></pattern>
-        <clipPath id="sc"><path d="M6.1,80.9 L35.5,36.8 L75.9,26.5 L171.4,8.8 L289.0,14.7 L302.4,22.1 L320.8,45.6 L318.4,63.2 L455.5,66.2 L595.1,205.8 L538.8,257.3 L514.3,301.4 L465.3,345.5 L416.3,374.9 L367.3,404.3 L330.6,433.7 L306.1,463.1 L281.6,470.4 L278.0,463.1 L244.9,389.6 L220.4,330.8 L183.7,286.7 L146.9,242.6 L98.0,191.1 L61.2,125.0 L36.7,95.6 Z"/></clipPath>
-      </defs>
-      <g id="mapg">
-        <path d="M6.1,80.9 L35.5,36.8 L75.9,26.5 L171.4,8.8 L289.0,14.7 L302.4,22.1 L320.8,45.6 L318.4,63.2 L455.5,66.2 L595.1,205.8 L538.8,257.3 L514.3,301.4 L465.3,345.5 L416.3,374.9 L367.3,404.3 L330.6,433.7 L306.1,463.1 L281.6,470.4 L278.0,463.1 L244.9,389.6 L220.4,330.8 L183.7,286.7 L146.9,242.6 L98.0,191.1 L61.2,125.0 L36.7,95.6 Z" fill="#20262d" stroke="#a7adb3" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
-        <rect x="0" y="0" width="600" height="480" fill="url(#mapdots)" clip-path="url(#sc)"/>
-        <text x="70" y="150" fill="#a7adb3" font-family="Archivo, sans-serif" font-size="24" font-weight="800" letter-spacing="5" opacity=".5">SOUTH CAROLINA</text>
-        <g class="pin" data-town="Myrtle Beach" transform="translate(552,229)"><circle class="halo" r="8"/><circle class="dot" r="6"/><text x="-4" y="30" text-anchor="end">Myrtle Beach</text></g>
-        <g class="pin" data-town="Conway" transform="translate(532,207)"><circle class="halo" r="8"/><circle class="dot" r="5"/><text x="-10" y="-8" text-anchor="end">Conway</text></g>
-        <g class="pin" data-town="Florence" transform="translate(446,154)"><circle class="halo" r="8"/><circle class="dot" r="5"/><text x="-10" y="-8" text-anchor="end">Florence</text></g>
-        <g class="pin" data-town="Georgetown" transform="translate(503,276)"><circle class="halo" r="8"/><circle class="dot" r="5"/><text x="-10" y="4" text-anchor="end">Georgetown</text></g>
-        <g class="pin" data-town="Charleston" transform="translate(425,363)"><circle class="halo" r="8"/><circle class="dot" r="5"/><text x="10" y="16">Charleston</text></g>
-        <g class="pin" data-town="Summerville" transform="translate(394,328)"><circle class="halo" r="8"/><circle class="dot" r="5"/><text x="-10" y="4" text-anchor="end">Summerville</text></g>
-      </g>
-    </svg>
-      <div class="map-hud" id="mapHud" aria-live="polite"><i><svg><use href="#i-pin"/></svg></i><span>Serving <b id="hudTown">Myrtle Beach</b> &amp; nearby</span></div>
+    <div class="area-photo rv">
+      <div class="frame"><img src="assets/img/brick-home.jpg" alt="Brick home with a well-kept lawn in a South Carolina neighborhood" loading="lazy" width="1200" height="900"></div>
+      <div class="card"><span class="ic"><svg><use href="#i-home"/></svg></span><div><b>Locally owned</b><span>Your neighbors, not a franchise</span></div></div>
     </div>
   </div>
 </section>
@@ -717,22 +817,108 @@ footer{background:var(--ink);color:#b4bac0;font-size:15.5px;padding-top:80px}
     io.observe(el);
   });
 
-  // service-area map: select a town, zoom + pan to its pin
-  const svg = document.querySelector('.map>svg'), g = document.getElementById('mapg');
-  const hud = document.getElementById('mapHud'), hudTown = document.getElementById('hudTown');
-  const towns = [...document.querySelectorAll('.town')], pins = [...document.querySelectorAll('.pin')];
+  // ---- job log: "straight from the truck" ----
+  // SAMPLE entries. Swap in real jobs: { title, town, service, date, photos:[...], desc }
+  const JOBS = [
+    { title: 'Effluent pump and float replaced', town: 'Myrtle Beach', service: 'Pumps & lift stations', photos: ['svc-pump.jpg'], desc: 'The high-water alarm kept going off overnight. We tested the floats, found a pump that had quit and swapped in a new pump and float, then ran the system through a full cycle.' },
+    { title: 'Failing drain field replaced', town: 'Florence', service: 'Drain fields', photos: ['svc-drainfield.jpg'], desc: 'A wet, smelly patch over the field and slow drains in the house. We traced it to saturated lines, dug out the old field, laid new lines in fresh stone and graded the yard back.' },
+    { title: 'Cracked inlet line repaired', town: 'Conway', service: 'Septic repair', photos: ['svc-repair.jpg'], desc: 'Slow drains through the whole house. A cracked inlet pipe at the tank was letting soil in. We cut out the damaged section, set new pipe and checked the baffle while the tank was open.' },
+    { title: 'Buried tank lid found, riser added', town: 'Georgetown', service: 'Risers & lids', photos: ['step-inspect.jpg', 'svc-riser.jpg'], desc: 'The lid was two feet down and nobody knew where. We located it, had the tank pumped and set a riser and lid at grade so the next service is a lift, not a dig.' },
+    { title: 'New conventional system installed', town: 'Conway', service: 'New septic systems', photos: ['svc-new.jpg', 'hero-tanks.jpg'], desc: 'A new build needed a full system. We handled the soil evaluation and permit, set a precast tank, installed the drain field and passed county inspection.' },
+    { title: 'Aerobic unit serviced, aerator replaced', town: 'Summerville', service: 'Aerobic systems', photos: ['svc-aerobic.jpg'], desc: 'The aerobic alarm was on and the spray heads were weak. The aerator had failed. We replaced it, cleaned the spray heads and walked the owner through the control panel.' },
+    { title: 'Precast tank set for a new build', town: 'Florence', service: 'New septic systems', photos: ['hero-tanks.jpg'], desc: 'Tank delivered, set level on a compacted base and connected to the house line, ready for the drain field and inspection the next morning.' },
+    { title: 'Septic inspection before a home sale', town: 'Myrtle Beach', service: 'Septic repair', photos: ['step-inspect.jpg'], desc: 'A buyer needed the system checked before closing. We uncovered the tank, inspected the baffles and field and wrote up a plain-English report the same day.' },
+    { title: 'Risers and lids set on an older tank', town: 'Charleston', service: 'Risers & lids', photos: ['svc-riser.jpg'], desc: 'An older concrete tank with lids buried under the lawn. We set risers and secure lids at ground level and reseeded the disturbed area.' },
+    { title: 'Yard restored after a line replacement', town: 'Charleston', service: 'Septic repair', photos: ['cc-crew.jpg'], desc: 'After replacing a collapsed line under the drive, the crew poured and finished the concrete so you can’t tell we were there.' },
+    { title: 'Distribution box replaced', town: 'Summerville', service: 'Drain fields', photos: ['svc-drainfield.jpg', 'svc-repair.jpg'], desc: 'One side of the field was flooding while the other stayed dry. A settled distribution box was the cause. We set a new box level so flow splits evenly again.' },
+    { title: 'Lift station alarm sorted out', town: 'Georgetown', service: 'Pumps & lift stations', photos: ['svc-pump.jpg'], desc: 'Alarm on, toilets slow. The control panel had a failed relay. We replaced it, tested the pump and floats and showed the owner what to watch for.' }
+  ];
+  const BATCH = 6, IMG = 'assets/img/';
+  const grid = document.getElementById('jlGrid'), more = document.getElementById('jlMore'), moreN = document.getElementById('jlMoreN');
+  const townsEl = document.getElementById('jlTowns');
+  const svg = document.querySelector('#jlMap>svg'), g = document.getElementById('mapg');
+  const hud = document.getElementById('mapHud'), hudTown = document.getElementById('hudTown'), hudN = document.getElementById('hudN');
+  const pins = [...svg.querySelectorAll('.pin')];
+  const esc = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const counts = JOBS.reduce((m, j) => (m[j.town] = (m[j.town] || 0) + 1, m), {});
+  const townNames = pins.map(p => p.dataset.town).filter(t => counts[t]);
+  let filter = '', shown = BATCH;
+
+  document.getElementById('jlStats').innerHTML =
+    `<span><b>${JOBS.length}</b>recent jobs</span><i></i><span><b>${townNames.length}</b>towns</span><i></i><span>photos from the job</span><i></i><span>new jobs added weekly</span>`;
+
+  // count badges on the map pins
+  const NS = 'http://www.w3.org/2000/svg';
+  pins.forEach(p => {
+    const n = counts[p.dataset.town] || 0; if (!n) { p.style.display = 'none'; return; }
+    const label = `${p.dataset.town} · ${n}`, w = 30 + label.length * 7.4, h = 28;
+    const side = { 'Conway': 'lu', 'Georgetown': 'l', 'Summerville': 'l', 'Myrtle Beach': 'rd' }[p.dataset.town] || 'ru';
+    const x = side[0] === 'l' ? -w - 10 : 10, y = side === 'rd' ? 6 : side === 'l' ? -h / 2 : -h - 8;
+    const cl = document.createElementNS(NS, 'g');
+    cl.setAttribute('class', 'cl'); cl.setAttribute('transform', `translate(${x},${y})`);
+    cl.innerHTML = `<g class="cli" style="transform-origin:${side[0] === 'l' ? '100%' : '0'} 50%"><rect width="${w}" height="${h}" rx="6"/><path class="hs" d="M8 15 13.5 10l5.5 5v5.5H8z"/><text x="25" y="19">${esc(p.dataset.town)} · <tspan class="n">${n}</tspan></text></g>`;
+    p.append(cl);
+    p.setAttribute('tabindex', '0'); p.setAttribute('role', 'button'); p.setAttribute('aria-label', `${n} jobs in ${p.dataset.town}`);
+  });
+
+  // town filter chips
+  townsEl.innerHTML = `<button class="town" data-town="" aria-pressed="true"><svg><use href="#i-target"/></svg>All towns <small>${JOBS.length}</small></button>` +
+    townNames.map(t => `<button class="town" data-town="${esc(t)}" aria-pressed="false"><svg><use href="#i-pin"/></svg>${esc(t)} <small>${counts[t]}</small></button>`).join('');
+  const chips = [...townsEl.children];
+
+  function card(j, i, isNew) {
+    const n = j.photos.length;
+    return `<article class="job${isNew ? ' new' : ''}" style="${isNew ? `animation-delay:${(i % BATCH) * 60}ms` : ''}"><button class="job-btn" type="button" data-i="${JOBS.indexOf(j)}" aria-label="View job: ${esc(j.title)} in ${esc(j.town)}, SC">
+      <span class="pol"><img src="${IMG + j.photos[0]}" alt="${esc(j.service)} job in ${esc(j.town)}, SC" loading="lazy" width="500" height="500">${n > 1 ? `<span class="pcount">${n} photos</span>` : ''}</span>
+      <span><span class="tag">${j.date ? esc(j.date) : 'Sample job'}</span><span class="job-title">${esc(j.title)}</span><span class="where"><svg><use href="#i-pin"/></svg>${esc(j.town)}, SC</span><span class="job-desc">${esc(j.desc)}</span></span>
+    </button></article>`;
+  }
+  function render(prev = 0) {
+    const list = JOBS.filter(j => !filter || j.town === filter);
+    if (!prev) grid.innerHTML = '';
+    grid.insertAdjacentHTML('beforeend', list.slice(prev, shown).map((j, i) => card(j, i, prev > 0 || filter)).join(''));
+    const left = list.length - Math.min(shown, list.length);
+    more.parentElement.hidden = left <= 0; moreN.textContent = `(${left} more)`;
+  }
+  more.addEventListener('click', () => { const prev = shown; shown += BATCH; render(prev); });
+
   function focusTown(name) {
-    towns.forEach(b => b.setAttribute('aria-pressed', String(!!name && b.dataset.town === name)));
+    filter = name; shown = BATCH; render();
+    chips.forEach(c => c.setAttribute('aria-pressed', String(c.dataset.town === name)));
     pins.forEach(p => p.classList.toggle('on', p.dataset.town === name));
     if (!name) { g.style.transform = ''; svg.classList.remove('zoomed'); hud.classList.remove('show'); return; }
-    const m = pins.find(p => p.dataset.town === name).transform.baseVal.consolidate().matrix, s = 2.1;
+    const m = pins.find(p => p.dataset.town === name).transform.baseVal.consolidate().matrix, s = 2.2;
     g.style.transform = `translate(${300 - s * m.e}px, ${240 - s * m.f}px) scale(${s})`;
-    svg.classList.add('zoomed'); hudTown.textContent = name; hud.classList.add('show');
-    const box = svg.parentElement.getBoundingClientRect();
-    if (box.bottom < box.height * .5 + 80 || box.top > innerHeight - box.height * .5) svg.parentElement.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+    svg.classList.add('zoomed'); hudTown.textContent = name; hudN.textContent = counts[name]; hud.classList.add('show');
   }
-  towns.forEach(b => b.addEventListener('click', () => focusTown(b.getAttribute('aria-pressed') === 'true' ? '' : b.dataset.town)));
-  pins.forEach(p => p.addEventListener('click', () => focusTown(p.dataset.town)));
+  chips.forEach(c => c.addEventListener('click', () => focusTown(c.dataset.town === filter ? '' : c.dataset.town)));
+  pins.forEach(p => {
+    const go = () => { focusTown(p.dataset.town === filter ? '' : p.dataset.town); townsEl.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); };
+    p.addEventListener('click', go);
+    p.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+  });
+
+  // job viewer
+  const lb = document.getElementById('lb'); let lastFocus;
+  function openJob(j) {
+    lastFocus = document.activeElement;
+    document.getElementById('lbPics').innerHTML = j.photos.map((f, i) => `<img src="${IMG + f}" alt="${esc(j.title)}, photo ${i + 1}">`).join('');
+    document.getElementById('lbTag').textContent = j.date || 'Sample job';
+    document.getElementById('lbTitle').textContent = j.title;
+    document.getElementById('lbTown').textContent = j.town + ', SC';
+    document.getElementById('lbSvc').textContent = j.service;
+    document.getElementById('lbDesc').textContent = j.desc;
+    lb.hidden = false; document.body.classList.add('lb-open'); lb.querySelector('.lb-x').focus();
+  }
+  function closeJob() { lb.hidden = true; document.body.classList.remove('lb-open'); lastFocus && lastFocus.focus(); }
+  grid.addEventListener('click', e => { const b = e.target.closest('.job-btn'); if (b) openJob(JOBS[+b.dataset.i]); });
+  lb.addEventListener('click', e => { if (e.target.closest('[data-close]')) closeJob(); });
+  document.addEventListener('keydown', e => {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') closeJob();
+    if (e.key === 'Tab') { const f = [...lb.querySelectorAll('button,a')]; const i = f.indexOf(document.activeElement); if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); } }
+  });
+  render();
 
   // reviews carousel
   const track = document.getElementById('track'), dotsEl = document.getElementById('dots'), cards = [...track.children];
