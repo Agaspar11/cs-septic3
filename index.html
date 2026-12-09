@@ -7,7 +7,6 @@
 <meta name="description" content="CS Septic &amp; Services: septic repair, new septic systems, drain fields, aerobic systems, pumps &amp; lift stations, risers &amp; lids for South Carolina homeowners. Licensed, insured, locally owned. Call (555) 010-0123.">
 <link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/figtree-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/img/hero-tanks.jpg" as="image">
 <style>
 @font-face{font-family:"Archivo";src:url(assets/fonts/archivo-var.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 @font-face{font-family:"Figtree";src:url(assets/fonts/figtree-var.woff2) format("woff2");font-weight:300 900;font-display:swap}
@@ -92,10 +91,7 @@ h3{font-size:22px;line-height:1.1;letter-spacing:.01em}
 
 /* ---------- hero (dark) ---------- */
 .hero{position:relative;background:var(--ink);color:#fff;overflow:hidden;isolation:isolate}
-.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;z-index:-2}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:
-  linear-gradient(90deg,rgba(18,21,24,.95) 0%,rgba(18,21,24,.86) 42%,rgba(18,21,24,.55) 75%,rgba(18,21,24,.45) 100%),
-  linear-gradient(0deg,rgba(18,21,24,.7),transparent 30%)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 45% 60% at 78% 50%,rgba(31,91,196,.22),transparent 70%)}
 .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;padding-top:76px;padding-bottom:96px}
 .g-chip{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--ink);border-radius:999px;padding:7px 16px 7px 8px;font-size:14.5px;font-weight:600;box-shadow:0 10px 30px -12px rgba(0,0,0,.6)}
 .g-chip .g{width:26px;height:26px}
@@ -403,7 +399,7 @@ footer{background:var(--ink);color:#b4bac0;font-size:15.5px;padding-top:80px}
   .menu{display:grid}
   .hero .wrap{grid-template-columns:1fr;gap:70px;padding-top:56px}
   .hero-photo{justify-self:center;max-width:420px}
-  .hero::before{background:linear-gradient(180deg,rgba(18,21,24,.88),rgba(18,21,24,.8))}
+  .hero::before{background:radial-gradient(ellipse 80% 40% at 50% 78%,rgba(31,91,196,.2),transparent 70%)}
   .trust ul{grid-template-columns:repeat(2,1fr);row-gap:22px}
   .trust li:nth-child(3){border-left:0}
   .steps,.svc{grid-template-columns:repeat(2,1fr)}
@@ -549,7 +545,6 @@ footer{background:var(--ink);color:#b4bac0;font-size:15.5px;padding-top:80px}
 
 <!-- ============ HERO (dark) ============ -->
 <section class="hero" style="padding:0">
-  <img class="hero-bg" src="assets/img/hero-tanks.jpg" alt="" width="2000" height="1083" fetchpriority="high">
   <div class="wrap">
     <div>
       <a class="g-chip" href="#reviews"><svg class="g"><use href="#i-g"/></svg><b>5.0</b><span class="stars" aria-label="5 out of 5 stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><span>120+ Google reviews</span></a>
@@ -562,7 +557,7 @@ footer{background:var(--ink);color:#b4bac0;font-size:15.5px;padding-top:80px}
       </div>
     </div>
     <div class="hero-photo">
-      <div class="frame"><img src="assets/img/step-inspect.jpg" alt="Crew digging down to a septic tank on a South Carolina job" width="500" height="667"></div>
+      <div class="frame"><img src="assets/img/step-inspect.jpg" alt="Crew digging down to a septic tank on a South Carolina job" width="500" height="667" fetchpriority="high"></div>
       <div class="sticker" aria-hidden="true"><div>Free<br>Estimates<small>no pressure</small></div></div>
       <div class="photo-badge"><span class="ic"><svg><use href="#i-shield"/></svg></span><div><b>Licensed &amp; Insured</b><span>Locally owned in South Carolina</span></div></div>
     </div>
